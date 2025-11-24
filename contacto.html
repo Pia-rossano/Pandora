@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Pandora - Contacto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <img src="Imagenes/logo.jpg" alt="Logo pandora" width="150">
+    <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="nosotros.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html" class="active">Contacto</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<section class="contact-section">
+  <!-- FORMULARIO -->
+  <div class="formulario">
+    <h2>Contactanos</h2>
+    <p>Estamos para escucharte. Completá el formulario y te responderemos a la brevedad.</p>
+
+    <div id="contactStatus" class="alerta" role="alert" aria-live="polite"></div>
+
+    <form id="contactForm" novalidate>
+      <input id="nombre" name="nombre" type="text" placeholder="Nombre completo" required>
+      <input id="correo" name="correo" type="email" placeholder="Correo electrónico" required>
+      <textarea id="mensaje" name="mensaje" placeholder="Tu mensaje" required></textarea>
+      <button type="submit">Enviar</button>
+      <p class="ayuda-form">Todos los campos son obligatorios.</p>
+    </form>
+  </div>
+
+  <!-- UBICACIÓN -->
+  <div class="ubicacion">
+    <h2>¿Dónde? Nuestras Tiendas</h2>
+    <p>Visítanos en nuestras sucursales:</p>
+    
+    <div class="lista-locales">
+      <ul>
+        <li><strong>Buenos Aires:</strong> Av. Santa Fe 1234, Palermo</li>
+        <li><strong>Córdoba:</strong> Shopping Patio Olmos, Local 45</li>
+        <li><strong>Rosario:</strong> Bv. Oroño 567, Centro</li>
+      </ul>
+    </div>
+
+    <iframe 
+      class="mapa"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.635528498128!2d-58.41517198477222!3d-34.58865418046305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccabc123456%3A0xabcdef123456789!2sAv.%20Santa%20Fe%201234%2C%20CABA!5e0!3m2!1ses!2sar!4v1698765432100"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+
+  <footer>
+    <p>&copy; 2025 Pandora | Todos los derechos reservados</p>
+  </footer>
+
+  <script src="menu.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('contactStatus');
+      const nombre = document.getElementById('nombre');
+      const correo = document.getElementById('correo');
+      const mensaje = document.getElementById('mensaje');
+
+      const mostrarEstado = (texto, tipo) => {
+        status.textContent = texto;
+        status.className = `alerta ${tipo} visible`;
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombreOk = nombre.value.trim() !== '';
+        const correoVal = correo.value.trim();
+        const correoOk = correoVal.includes('@') && correoVal.includes('.');
+        const mensajeOk = mensaje.value.trim() !== '';
+
+        if (nombreOk && correoOk && mensajeOk) {
+          mostrarEstado('Mensaje enviado. ¡Gracias por escribirnos!', 'exito');
+          form.reset();
+          nombre.focus();
+        } else {
+          mostrarEstado('Revisá los campos: nombre, email válido y mensaje son obligatorios.', 'error');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
